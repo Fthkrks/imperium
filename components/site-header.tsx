@@ -10,7 +10,7 @@ const navigationItems = [
   { href: "/#residential", label: "Residential" },
   { href: "/#commercial", label: "Commercial" },
   { href: "/#BrandsWeRepair", label: "Brands" },
-  { href: "/luxury-appliance-repair", label: "Luxury" },
+  { href: "/luxury-appliance-repair", label: "Luxury Brands" },
   { href: "/#why-us", label: "Why Us" },
   { href: "/#reviews", label: "Reviews" },
   { href: "/#faq", label: "FAQ" },
@@ -63,7 +63,11 @@ export function SiteHeader({ forceSolid = false }: { forceSolid?: boolean }) {
             </a>
             <nav {...scopeAttr} className="nav-desktop ">
               {visibleNavigationItems.map((item) => (
-                <a key={item.label} href={item.href}>
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className={item.href === "/luxury-appliance-repair" ? "nav-luxury" : undefined}
+                >
                   {item.label}
                 </a>
               ))}
