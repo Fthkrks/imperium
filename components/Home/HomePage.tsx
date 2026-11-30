@@ -10,6 +10,7 @@ import Hero from '@/components/Home/Hero'
 import Services from '@/components/Home/Services'
 import Testimonials from '@/components/Home/Testimonials'
 import Why from '@/components/Home/Why'
+import { LuxuryBrandGrid } from '@/components/LuxuryBlocks'
 import React from 'react'
 
 function Home() {
@@ -17,6 +18,7 @@ function Home() {
     <>
     <Hero/>
     <Services/>
+    <LuxuryBrandGrid/>
     <Why/>
     <Discount/>
     <Testimonials/>

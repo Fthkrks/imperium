@@ -3,11 +3,11 @@ import { BUSINESS, SITE_URL } from "@/lib/business";
 import { APPLIANCE_CONTENT, BRAND_CONTENT, type ApplianceContent } from "@/lib/seo-content";
 import { SERVICE_ROUTES } from "@/lib/routes";
 
-type Faq = { question: string; answer: string };
+export type Faq = { question: string; answer: string };
 export type Area = { slug: string; name: string };
-const COST_TEXT =
+export const COST_TEXT =
   "The service call fee is $85, or $51 when you book online, and it is free with a completed repair. Our technician explains the diagnosis and the cost before starting any work.";
-const WARRANTY_TEXT = "Repairs come with a 90-day warranty on parts and a 30-day warranty on labor.";
+export const WARRANTY_TEXT = "Repairs come with a 90-day warranty on parts and a 30-day warranty on labor.";
 const HOURS_TEXT = "We are open Monday through Friday from 8am to 8pm and Saturday from 8am to 5pm.";
 const BUSINESS_ID = `${SITE_URL}/#business`;
 
@@ -20,7 +20,7 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
-function breadcrumbSchema(items: Array<[string, string]>) {
+export function breadcrumbSchema(items: Array<[string, string]>) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -33,7 +33,7 @@ function breadcrumbSchema(items: Array<[string, string]>) {
   };
 }
 
-function serviceSchema(name: string, path: string, areaServed: object) {
+export function serviceSchema(name: string, path: string, areaServed: object) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -45,7 +45,7 @@ function serviceSchema(name: string, path: string, areaServed: object) {
   };
 }
 
-function faqSchema(faqs: Faq[]) {
+export function faqSchema(faqs: Faq[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -57,9 +57,9 @@ function faqSchema(faqs: Faq[]) {
   };
 }
 
-const HOUSTON_AREA = { "@type": "City", name: "Houston, TX" };
+export const HOUSTON_AREA = { "@type": "City", name: "Houston, TX" };
 
-function Breadcrumbs({ items }: { items: Array<[string, string]> }) {
+export function Breadcrumbs({ items }: { items: Array<[string, string]> }) {
   return (
     <nav aria-label="Breadcrumb" className="seo-breadcrumbs">
       {items.map(([name, path], index) => (
@@ -72,7 +72,7 @@ function Breadcrumbs({ items }: { items: Array<[string, string]> }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="seo-block">
       <h2>{title}</h2>
@@ -81,7 +81,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function FaqList({ faqs }: { faqs: Faq[] }) {
+export function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
     <Section title="Frequently Asked Questions">
       {faqs.map(({ question, answer }) => (
@@ -94,7 +94,7 @@ function FaqList({ faqs }: { faqs: Faq[] }) {
   );
 }
 
-function AreaLinks({ title, areas, suffix = "Appliance Repair" }: { title: string; areas: Area[]; suffix?: string }) {
+export function AreaLinks({ title, areas, suffix = "Appliance Repair" }: { title: string; areas: Area[]; suffix?: string }) {
   if (areas.length === 0) return null;
   return (
     <Section title={title}>
@@ -115,7 +115,7 @@ function serviceHref(key: string, commercial = false) {
   return `/services/${commercial ? "commercial-" : ""}${key}-repair`;
 }
 
-function Pricing() {
+export function Pricing() {
   return (
     <Section title="Service Fee, Warranty and Hours">
       <p>{COST_TEXT}</p>
