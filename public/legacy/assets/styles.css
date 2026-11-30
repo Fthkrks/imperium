@@ -4431,3 +4431,161 @@ textarea {
     padding-top: 116px !important;
   }
 }
+
+/* Booking popup: colorful offer header, compact form */
+.form-modal {
+  max-width: 440px !important;
+  border-radius: 22px !important;
+  overflow-x: hidden;
+}
+
+.form-modal-promo {
+  position: relative;
+  padding: 1.25rem 3.25rem 1.1rem 1.25rem;
+  background: linear-gradient(135deg, #F2711C 0%, #FF9F5A 55%, #FFB347 100%);
+  color: #fff;
+}
+
+.form-modal-promo::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.fmp-badge {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  background: #0B2F52;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fmp-title {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(122, 45, 0, 0.25);
+}
+
+.fmp-sub {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.fmp-sub s {
+  opacity: 0.8;
+}
+
+.fmp-sub b {
+  padding: 0 0.3rem;
+  background: #0B2F52;
+  border-radius: 6px;
+  color: #FFD166;
+  font-size: 1rem;
+}
+
+.form-modal-close {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #C2560C !important;
+}
+
+.form-modal-body .contact-form-container {
+  background: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.form-modal-body .contact-form {
+  padding: 1rem 1.25rem 1.25rem !important;
+}
+
+.form-modal-body .form-header {
+  margin-bottom: 0.75rem !important;
+}
+
+.form-modal-body .form-header h3 {
+  font-size: 1.25rem !important;
+  color: #0E3C66 !important;
+}
+
+.form-modal-body .form-offer {
+  display: none !important;
+}
+
+.form-modal-body .form-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 0.6rem !important;
+}
+
+.form-modal-body .form-group {
+  margin-bottom: 0.6rem !important;
+}
+
+.form-modal-body .form-group label {
+  margin-bottom: 0.2rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  color: #334155 !important;
+}
+
+.form-modal-body .form-group input,
+.form-modal-body .form-group textarea,
+.form-modal-body .form-group select {
+  padding: 0.55rem 0.7rem !important;
+  border-radius: 10px !important;
+  background-color: #F5F8FC !important;
+  font-size: 0.875rem !important;
+}
+
+.form-modal-body .form-group select {
+  padding-right: 1.75rem !important;
+}
+
+.form-modal-body .form-group input:focus,
+.form-modal-body .form-group textarea:focus,
+.form-modal-body .form-group select:focus {
+  border-color: #F2711C !important;
+  box-shadow: 0 0 0 3px rgba(242, 113, 28, 0.18) !important;
+  background-color: #fff !important;
+}
+
+.form-modal-body .form-group textarea {
+  min-height: 60px !important;
+}
+
+.form-modal-body .submit-btn {
+  margin-top: 0.25rem !important;
+  padding: 0.8rem !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, #FF9F5A 0%, #F2711C 100%) !important;
+  box-shadow: 0 8px 20px rgba(242, 113, 28, 0.4);
+  font-size: 1.0625rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 400px) {
+  .fmp-title {
+    font-size: 1.25rem;
+  }
+
+  .form-modal-body .form-row {
+    gap: 0.45rem !important;
+  }
+}

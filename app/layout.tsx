@@ -111,7 +111,7 @@ export default async function RootLayout({
         <link rel="stylesheet" href="/legacy/assets/fonts.css" />
         <link rel="stylesheet" href="/legacy/assets/swiper-bundle.min.css" />
         <link rel="stylesheet" href="/legacy/assets/aos.css" />
-        <link rel="stylesheet" href="/legacy/assets/styles.css" />
+        <link rel="stylesheet" href="/legacy/assets/styles.css?v=20261130" />
         <link rel="stylesheet" href="/legacy/assets/refrigerator.css" />
         <link rel="stylesheet" href="/legacy/assets/brand.css" />
         <link rel="stylesheet" href="/legacy/assets/location.css" />
@@ -125,7 +125,7 @@ export default async function RootLayout({
           {children}
           <Script src="/legacy/assets/swiper-bundle.min.js" strategy="afterInteractive" />
           <Script src="/legacy/assets/aos.js" strategy="afterInteractive" />
-          <Script src="/legacy/assets/script.js" strategy="afterInteractive" />
+          <Script src="/legacy/assets/script.js?v=20261130" strategy="afterInteractive" />
         </SiteDataProvider>
       </body>
     </html>

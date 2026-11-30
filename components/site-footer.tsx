@@ -207,6 +207,13 @@ export function SiteFooter() {
               <line {...scopeAttr} x1="6" x2="18" y1="6" y2="18" />
             </svg>
           </button>
+          <div {...scopeAttr} className="form-modal-promo">
+            <span {...scopeAttr} className="fmp-badge">Limited Offer</span>
+            <strong {...scopeAttr} className="fmp-title">40% OFF When You Book Online</strong>
+            <span {...scopeAttr} className="fmp-sub">
+              Service fee <s {...scopeAttr}>$85</s> <b {...scopeAttr}>$51</b> · Same-day appointments
+            </span>
+          </div>
           <div {...scopeAttr} className="form-modal-body" />
         </div>
       </div>
