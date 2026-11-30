@@ -663,6 +663,28 @@ function initSiteScripts() {
         closeFormModal();
       }
     });
+
+    // Open the booking form automatically once per visit, 10 seconds after the page loads
+    var AUTO_OPEN_KEY = 'imperium_booking_auto_opened';
+    var AUTO_OPEN_DELAY = 10000;
+    function autoOpenDone() {
+      try { return sessionStorage.getItem(AUTO_OPEN_KEY) === '1'; } catch (err) { return false; }
+    }
+    function markAutoOpenDone() {
+      try { sessionStorage.setItem(AUTO_OPEN_KEY, '1'); } catch (err) { /* storage unavailable */ }
+    }
+    document.querySelectorAll('.open-form-trigger').forEach(function (btn) {
+      btn.addEventListener('click', markAutoOpenDone);
+    });
+    if (!/^\/admin/.test(window.location.pathname) && document.querySelector('.contact-form-container') && !autoOpenDone()) {
+      setTimeout(function () {
+        if (autoOpenDone() || formModal.classList.contains('active')) return;
+        var active = document.activeElement;
+        if (active && active.closest && active.closest('form')) return;
+        markAutoOpenDone();
+        openFormModal();
+      }, AUTO_OPEN_DELAY);
+    }
   }
 
   // ========================================
