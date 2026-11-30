@@ -55,6 +55,7 @@ function getBrandLabel(slug: string, title?: string) {
   return title
     .replace(" Appliance Repair - Imperium Appliance Repair", "")
     .replace(" - Imperium Appliance Repair", "")
+    .replace(/ Premium$/, "")
     .trim();
 }
 
@@ -140,6 +141,9 @@ export function SiteFooter() {
             <div {...scopeAttr} className="footer-links">
               <h3 {...scopeAttr}>Premium Brands</h3>
               <ul {...scopeAttr}>
+                <li {...scopeAttr}>
+                  <a href="/luxury-appliance-repair">Luxury Appliance Repair</a>
+                </li>
                 {premiumBrands.map((item) => (
                   <li {...scopeAttr} key={item.label}>
                     <a href={item.href}>{item.label}</a>

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { SiteShell } from "@/components/site-shell";
 import { getServiceAreas, getSiteData } from "@/lib/redis-fetch";
 import { BrandSeo } from "@/components/SeoBlocks";
+import { BrandLuxurySection, luxuryImageSrc } from "@/components/LuxuryBlocks";
+import { LUXURY_IMAGE_ALT, findLuxuryBrand } from "@/lib/luxury";
 import { BUSINESS } from "@/lib/business";
 import { BRAND_ROUTES, BRANDS_WITHOUT_LOGO } from "@/lib/routes";
 import Brands from "@/components/Home/Brands";
@@ -68,6 +70,7 @@ function getBrandName(title: string) {
   return title
     .replace(" Appliance Repair - Imperium Appliance Repair", "")
     .replace(" - Imperium Appliance Repair", "")
+    .replace(/ Premium$/, "")
     .trim();
 }
 
@@ -89,6 +92,7 @@ export default async function BrandDetailPage({ params }: PageProps) {
 
   const brandName = getBrandName(detail.title);
   const areas = await getServiceAreas();
+  const luxury = findLuxuryBrand(slug);
 
   return (
     <SiteShell forceSolidHeader>
@@ -115,7 +119,16 @@ export default async function BrandDetailPage({ params }: PageProps) {
             </div>
             <div className="detail-hero-visual">
               <div className="dhero-image-frame">
-                {BRANDS_WITHOUT_LOGO.includes(slug) || !detail.image ? (
+                {luxury && BRANDS_WITHOUT_LOGO.includes(slug) ? (
+                  <img
+                    alt={LUXURY_IMAGE_ALT[luxury.image]}
+                    className="lux-hero-image"
+                    fetchPriority="high"
+                    height={480}
+                    src={luxuryImageSrc(luxury.image)}
+                    width={480}
+                  />
+                ) : BRANDS_WITHOUT_LOGO.includes(slug) || !detail.image ? (
                   <div className="dhero-brand-name">{brandName}</div>
                 ) : (
                   <img alt={`${brandName} logo`} className="dhero-photo" src={detail.image} />
@@ -155,6 +168,7 @@ export default async function BrandDetailPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+      {luxury ? <BrandLuxurySection brand={luxury} /> : null}
       <BrandSeo brandName={brandName} slug={slug} areas={areas} />
       <div className="container">
         <Residential />

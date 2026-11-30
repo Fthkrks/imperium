@@ -2,12 +2,35 @@ import type { ReactNode } from "react";
 import { BUSINESS, SITE_URL } from "@/lib/business";
 import { APPLIANCE_CONTENT, BRAND_CONTENT, type ApplianceContent } from "@/lib/seo-content";
 import { SERVICE_ROUTES } from "@/lib/routes";
+import { LUXURY_BRANDS } from "@/lib/luxury";
 
-type Faq = { question: string; answer: string };
+const LUXURY_SERVICE_FOR: Record<string, string> = {
+  refrigerator: "refrigerator-repair",
+  freezer: "freezer-repair",
+  "wine-cooler": "wine-cooler-repair",
+  oven: "oven-repair",
+  range: "range-repair",
+  stove: "range-repair",
+  cooktop: "cooktop-repair",
+  dishwasher: "dishwasher-repair",
+  microwave: "microwave-repair",
+};
+
+function luxuryLinksFor(key: string) {
+  const serviceSlug = LUXURY_SERVICE_FOR[key];
+  if (!serviceSlug) return [];
+  return LUXURY_BRANDS.flatMap((brand) =>
+    brand.services
+      .filter((service) => service.slug === serviceSlug)
+      .map((service) => ({ href: `/brands/${brand.slug}/${service.slug}`, label: `${brand.name} ${service.label} Repair` })),
+  );
+}
+
+export type Faq = { question: string; answer: string };
 export type Area = { slug: string; name: string };
-const COST_TEXT =
+export const COST_TEXT =
   "The service call fee is $85, or $51 when you book online, and it is free with a completed repair. Our technician explains the diagnosis and the cost before starting any work.";
-const WARRANTY_TEXT = "Repairs come with a 90-day warranty on parts and a 30-day warranty on labor.";
+export const WARRANTY_TEXT = "Repairs come with a 90-day warranty on parts and a 30-day warranty on labor.";
 const HOURS_TEXT = "We are open Monday through Friday from 8am to 8pm and Saturday from 8am to 5pm.";
 const BUSINESS_ID = `${SITE_URL}/#business`;
 
@@ -20,7 +43,7 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
-function breadcrumbSchema(items: Array<[string, string]>) {
+export function breadcrumbSchema(items: Array<[string, string]>) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -33,7 +56,7 @@ function breadcrumbSchema(items: Array<[string, string]>) {
   };
 }
 
-function serviceSchema(name: string, path: string, areaServed: object) {
+export function serviceSchema(name: string, path: string, areaServed: object) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -45,7 +68,7 @@ function serviceSchema(name: string, path: string, areaServed: object) {
   };
 }
 
-function faqSchema(faqs: Faq[]) {
+export function faqSchema(faqs: Faq[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -57,9 +80,9 @@ function faqSchema(faqs: Faq[]) {
   };
 }
 
-const HOUSTON_AREA = { "@type": "City", name: "Houston, TX" };
+export const HOUSTON_AREA = { "@type": "City", name: "Houston, TX" };
 
-function Breadcrumbs({ items }: { items: Array<[string, string]> }) {
+export function Breadcrumbs({ items }: { items: Array<[string, string]> }) {
   return (
     <nav aria-label="Breadcrumb" className="seo-breadcrumbs">
       {items.map(([name, path], index) => (
@@ -72,7 +95,7 @@ function Breadcrumbs({ items }: { items: Array<[string, string]> }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="seo-block">
       <h2>{title}</h2>
@@ -81,7 +104,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function FaqList({ faqs }: { faqs: Faq[] }) {
+export function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
     <Section title="Frequently Asked Questions">
       {faqs.map(({ question, answer }) => (
@@ -94,7 +117,7 @@ function FaqList({ faqs }: { faqs: Faq[] }) {
   );
 }
 
-function AreaLinks({ title, areas, suffix = "Appliance Repair" }: { title: string; areas: Area[]; suffix?: string }) {
+export function AreaLinks({ title, areas, suffix = "Appliance Repair" }: { title: string; areas: Area[]; suffix?: string }) {
   if (areas.length === 0) return null;
   return (
     <Section title={title}>
@@ -115,7 +138,7 @@ function serviceHref(key: string, commercial = false) {
   return `/services/${commercial ? "commercial-" : ""}${key}-repair`;
 }
 
-function Pricing() {
+export function Pricing() {
   return (
     <Section title="Service Fee, Warranty and Hours">
       <p>{COST_TEXT}</p>
@@ -202,6 +225,21 @@ export function ServiceSeo({
           </p>
         ) : null}
       </Section>
+      {!isCommercial && luxuryLinksFor(key).length > 0 ? (
+        <Section title={`High-End ${content.label} Repair`}>
+          <p>
+            We also repair luxury and built-in models. See our brand pages or{" "}
+            <a href="/luxury-appliance-repair">all luxury appliance repair services</a>.
+          </p>
+          <ul className="seo-links">
+            {luxuryLinksFor(key).map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
       <Pricing />
       <AreaLinks title={`Areas We Serve for ${content.label} Repair`} areas={areas} />
       <Section title="Other Appliances We Repair">
@@ -322,6 +360,18 @@ export function LocationSeo({
         </ul>
       </Section>
       <Pricing />
+      <Section title={`Luxury Appliance Repair in ${name}`}>
+        <p>
+          We repair high-end brands in {name}, including{" "}
+          {LUXURY_BRANDS.map((brand, index) => (
+            <span key={brand.slug}>
+              {index > 0 ? (index === LUXURY_BRANDS.length - 1 ? " and " : ", ") : ""}
+              <a href={`/brands/${brand.slug}`}>{brand.name}</a>
+            </span>
+          ))}
+          . See <a href="/luxury-appliance-repair">luxury appliance repair</a> for details.
+        </p>
+      </Section>
       <AreaLinks title="Nearby Areas We Serve" areas={areas.filter((area) => area.slug !== slug)} />
       <FaqList faqs={faqs} />
     </div>

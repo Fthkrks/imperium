@@ -463,7 +463,7 @@ export const BRAND_CONTENT: Record<string, BrandContent> = {
     services: ["range", "oven", "cooktop", "microwave"],
   },
   monogram: {
-    focus: "Monogram is the luxury built-in line from GE, including ranges, wall ovens, cooktops, refrigerators and wine storage.",
+    focus: "Monogram is a luxury built-in appliance brand, including ranges, wall ovens, cooktops, refrigerators and wine storage.",
     services: ["range", "oven", "refrigerator", "wine-cooler"],
   },
 };
