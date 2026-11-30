@@ -191,7 +191,9 @@ insert into public.locations (slug, name, region, description, "mapEmbedUrl", "s
   ('magnolia', 'Magnolia', 'Houston, TX', 'Trusted appliance repair in Magnolia, TX. Imperium Appliance Repair provides expert repairs for all major brands with same-day service availability.', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55300!2d-95.75!3d30.21!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864738b1b1b1b1b1%3A0xbbbbbbbbbbbbbbbb!2sMagnolia%2C%20TX!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus', '["Mostyn Manor","High Meadow Ranch","Magnolia Ridge","Dobbin","Todd Mission"]'::jsonb),
   ('grangerland', 'Grangerland', 'Houston, TX', 'Dependable appliance repair services in Grangerland, TX. Licensed technicians with same-day availability and quality-guaranteed repairs.', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55250!2d-95.49!3d30.34!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864739c1c1c1c1c1%3A0xcccccccccccccccc!2sGrangerland%2C%20TX!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus', '["Grangerland Village","Cedar Point","Pine Shadows","White Oak Estates"]'::jsonb),
   ('conroe', 'Conroe', 'Houston, TX', 'Expert appliance repair in Conroe, TX. Imperium Appliance Repair delivers fast, professional repairs for refrigerators, washers, dryers, ovens, and more.', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55200!2d-95.46!3d30.31!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86473a0d0d0d0d0d%3A0xdddddddddddddddd!2sConroe%2C%20TX!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus', '["Grand Central Park","April Sound","Lake Conroe","River Plantation","Conroe Town Center"]'::jsonb),
-  ('montgomery', 'Montgomery', 'Houston, TX', 'Quality appliance repair services in Montgomery, TX. Transparent pricing, certified technicians, and comprehensive warranty coverage.', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55200!2d-95.69!3d30.39!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86473be1e1e1e1e1%3A0xeeeeeeeeeeeeeeee!2sMontgomery%2C%20TX!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus', '["Bentwater","Walden on Lake Conroe","La Torretta","Legends Trail","Montgomery Town Center"]'::jsonb);
+  ('montgomery', 'Montgomery', 'Houston, TX', 'Quality appliance repair services in Montgomery, TX. Transparent pricing, certified technicians, and comprehensive warranty coverage.', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55200!2d-95.69!3d30.39!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86473be1e1e1e1e1%3A0xeeeeeeeeeeeeeeee!2sMontgomery%2C%20TX!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus', '["Bentwater","Walden on Lake Conroe","La Torretta","Legends Trail","Montgomery Town Center"]'::jsonb),
+  ('cypress', 'Cypress', 'Houston, TX', 'Appliance repair in Cypress, TX. Imperium Appliance Repair serves Cypress homes and businesses with same-day appointments when available, upfront pricing and a 90-day parts warranty.', 'https://www.google.com/maps?q=Cypress%2C%20TX&z=11&output=embed', '["Bridgeland", "Towne Lake", "Fairfield", "Coles Crossing", "Cypress Creek Lakes", "Blackhorse Ranch", "Lakes of Fairhaven"]'::jsonb),
+  ('waller', 'Waller', 'Houston, TX', 'Appliance repair in Waller, TX and nearby communities. Imperium Appliance Repair repairs refrigerators, washers, dryers, ovens and more, with same-day appointments when available.', 'https://www.google.com/maps?q=Waller%2C%20TX&z=11&output=embed', '["Downtown Waller", "Hockley", "Prairie View", "Pattison", "Fields Store"]'::jsonb);
 
 insert into public.brands (slug, title, description, image, premium) values
   ('1', 'Bosch Appliance Repair - Imperium Appliance Repair', 'Professional appliance repair services. Same-day service, 90-day parts and 30-day labor warranty, licensed technicians.', '/legacy/assets/20260218002904533_dccd50a9-08d4-48aa-a8b9-15dab143dc7d.jpg', false),
@@ -301,7 +303,9 @@ insert into public.areas (city, page_index, area_name) values
   ('houston', 1, 'Magnolia'),
   ('houston', 1, 'Grangerland'),
   ('houston', 1, 'Conroe'),
-  ('houston', 1, 'Montgomery');
+  ('houston', 1, 'Montgomery'),
+  ('houston', 1, 'Cypress'),
+  ('houston', 1, 'Waller');
 
 -- Default RLS (public read)
 do $$

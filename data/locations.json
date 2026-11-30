@@ -195,5 +195,35 @@
       "Legends Trail",
       "Montgomery Town Center"
     ]
+  },
+  "cypress": {
+    "name": "Cypress",
+    "slug": "cypress",
+    "region": "Houston, TX",
+    "description": "Appliance repair in Cypress, TX. Imperium Appliance Repair serves Cypress homes and businesses with same-day appointments when available, upfront pricing and a 90-day parts warranty.",
+    "mapEmbedUrl": "https://www.google.com/maps?q=Cypress%2C%20TX&z=11&output=embed",
+    "subAreas": [
+      "Bridgeland",
+      "Towne Lake",
+      "Fairfield",
+      "Coles Crossing",
+      "Cypress Creek Lakes",
+      "Blackhorse Ranch",
+      "Lakes of Fairhaven"
+    ]
+  },
+  "waller": {
+    "name": "Waller",
+    "slug": "waller",
+    "region": "Houston, TX",
+    "description": "Appliance repair in Waller, TX and nearby communities. Imperium Appliance Repair repairs refrigerators, washers, dryers, ovens and more, with same-day appointments when available.",
+    "mapEmbedUrl": "https://www.google.com/maps?q=Waller%2C%20TX&z=11&output=embed",
+    "subAreas": [
+      "Downtown Waller",
+      "Hockley",
+      "Prairie View",
+      "Pattison",
+      "Fields Store"
+    ]
   }
 }
