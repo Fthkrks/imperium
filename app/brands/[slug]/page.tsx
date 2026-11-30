@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 import { getServiceAreas, getSiteData } from "@/lib/redis-fetch";
 import { BrandSeo } from "@/components/SeoBlocks";
 import { BrandLuxurySection, luxuryImageSrc } from "@/components/LuxuryBlocks";
-import { LUXURY_IMAGE_ALT, findLuxuryBrand } from "@/lib/luxury";
+import { LUXURY_BRANDS, LUXURY_IMAGE_ALT, findLuxuryBrand } from "@/lib/luxury";
 import { BUSINESS } from "@/lib/business";
 import { BRAND_ROUTES, BRANDS_WITHOUT_LOGO } from "@/lib/routes";
 import Brands from "@/components/Home/Brands";
@@ -38,18 +38,30 @@ async function getBrandDetailsMap(): Promise<Record<string, DetailEntry>> {
   return data as Record<string, DetailEntry>;
 }
 
+/** Luxury brands defined in code get a page even when the stored brand list has no entry for them. */
+function findBrandDetail(brandDetails: Record<string, DetailEntry>, slug: string): DetailEntry | undefined {
+  const stored = brandDetails[BRAND_ROUTES[slug] ?? slug];
+  if (stored) return stored;
+  const luxury = findLuxuryBrand(slug);
+  return luxury
+    ? { title: `${luxury.name} Appliance Repair - Imperium Appliance Repair`, description: luxury.summary, premium: true }
+    : undefined;
+}
+
 export async function generateStaticParams() {
   const brandDetails = await getBrandDetailsMap();
-  return [
+  const slugs = new Set([
     ...Object.keys(BRAND_ROUTES),
     ...Object.keys(brandDetails).filter((slug) => !/^\d+$/.test(slug)),
-  ].map((slug) => ({ slug }));
+    ...LUXURY_BRANDS.map((brand) => brand.slug),
+  ]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const brandDetails = await getBrandDetailsMap();
   const { slug } = await params;
-  const detail = brandDetails[BRAND_ROUTES[slug] ?? slug];
+  const detail = findBrandDetail(brandDetails, slug);
 
   if (!detail) {
     return {
@@ -86,7 +98,7 @@ export default async function BrandDetailPage({ params }: PageProps) {
         : {};
   const brandDetails = await getBrandDetailsMap();
   const { slug } = await params;
-  const detail = brandDetails[BRAND_ROUTES[slug] ?? slug];
+  const detail = findBrandDetail(brandDetails, slug);
 
   if (!detail) notFound();
 
@@ -119,7 +131,7 @@ export default async function BrandDetailPage({ params }: PageProps) {
             </div>
             <div className="detail-hero-visual">
               <div className="dhero-image-frame">
-                {luxury && BRANDS_WITHOUT_LOGO.includes(slug) ? (
+                {luxury && (BRANDS_WITHOUT_LOGO.includes(slug) || !detail.image) ? (
                   <img
                     alt={LUXURY_IMAGE_ALT[luxury.image]}
                     className="lux-hero-image"

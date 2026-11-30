@@ -14,6 +14,8 @@ const LUXURY_SERVICE_FOR: Record<string, string> = {
   cooktop: "cooktop-repair",
   dishwasher: "dishwasher-repair",
   microwave: "microwave-repair",
+  "ice-machine": "ice-maker-repair",
+  washer: "washer-repair",
 };
 
 function luxuryLinksFor(key: string) {

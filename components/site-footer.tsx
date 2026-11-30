@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useSiteData } from "@/components/SiteDataContext";
+import { LUXURY_BRAND_NAMES } from "@/lib/luxury-names";
 const scopeAttr = { "b-1dp2rcxk9n": "" } as const;
 
 type BrandData = {
@@ -79,12 +80,18 @@ export function SiteFooter() {
   );
   const brandsData = (brandsDataJson || {}) as Record<string, BrandData>;
 
-  const premiumBrands = Object.entries(brandsData)
+  const storedPremium = Object.entries(brandsData)
     .filter(([, item]) => Boolean(item?.premium))
     .map(([slug, item]) => ({
       href: `/brands/${slug}`,
       label: getBrandLabel(slug, item?.title),
     }));
+  const premiumBrands = [
+    ...storedPremium,
+    ...LUXURY_BRAND_NAMES.map((brand) => ({ href: `/brands/${brand.slug}`, label: brand.name })).filter(
+      (brand) => !storedPremium.some((item) => item.href === brand.href),
+    ),
+  ];
 
   return (
     <>
