@@ -46,7 +46,7 @@ export function LuxuryHero({
       <div className="container detail-hero-content">
         <div className="detail-hero-grid">
           <div className="detail-hero-text">
-            <span className="lux-eyebrow">High-End Appliance Repair · Houston, TX</span>
+            <span className="lux-eyebrow">{BUSINESS.name} · Houston, TX</span>
             <h1>
               {title} <span className="text-orange">{highlight}</span>
             </h1>
@@ -133,7 +133,7 @@ export function LuxuryBrandGrid({ heading = "High-End Brands We Repair" }: { hea
           ))}
         </div>
         <p className="lux-section-more">
-          <a href="/luxury-appliance-repair">See all luxury appliance repair services →</a>
+          <a href="/luxury-appliance-repair">See all luxury brands we repair →</a>
         </p>
       </div>
     </section>
@@ -154,7 +154,7 @@ export function LuxuryServiceSeo({
   const path = `/brands/${brand.slug}/${service.slug}`;
   const crumbs: Array<[string, string]> = [
     ["Home", "/"],
-    ["Luxury Appliance Repair", "/luxury-appliance-repair"],
+    ["Luxury Brands", "/luxury-appliance-repair"],
     [`${brand.name} Repair`, `/brands/${brand.slug}`],
     [name, path],
   ];
@@ -224,7 +224,7 @@ export function BrandLuxurySection({ brand }: { brand: LuxuryBrand }) {
 
 export function LuxuryHubSeo({ areas }: { areas: Area[] }) {
   const path = "/luxury-appliance-repair";
-  const crumbs: Array<[string, string]> = [["Home", "/"], ["Luxury Appliance Repair", path]];
+  const crumbs: Array<[string, string]> = [["Home", "/"], ["Luxury Brands", path]];
   const faqs: Faq[] = [
     {
       question: "Which high-end appliance brands do you repair?",
@@ -245,7 +245,7 @@ export function LuxuryHubSeo({ areas }: { areas: Area[] }) {
 
   return (
     <div className="container seo-content">
-      <JsonLd data={serviceSchema("High-End and Luxury Appliance Repair in Houston, TX", path, HOUSTON_AREA)} />
+      <JsonLd data={serviceSchema(`${BUSINESS.name}: Luxury Brand Appliance Service in Houston, TX`, path, HOUSTON_AREA)} />
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <JsonLd data={faqSchema(faqs)} />
       <Breadcrumbs items={crumbs} />
@@ -269,7 +269,7 @@ export function LuxuryHubSeo({ areas }: { areas: Area[] }) {
         </Section>
       ))}
       <Pricing />
-      <AreaLinks title="High-End Appliance Repair Service Areas" areas={areas} suffix="Luxury Appliance Repair" />
+      <AreaLinks title={`${BUSINESS.name} Service Areas`} areas={areas} />
       <FaqList faqs={faqs} />
     </div>
   );

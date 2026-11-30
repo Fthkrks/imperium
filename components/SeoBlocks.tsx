@@ -119,7 +119,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   );
 }
 
-export function AreaLinks({ title, areas, suffix = "Appliance Repair" }: { title: string; areas: Area[]; suffix?: string }) {
+export function AreaLinks({ title, areas, suffix = BUSINESS.name }: { title: string; areas: Area[]; suffix?: string }) {
   if (areas.length === 0) return null;
   return (
     <Section title={title}>
@@ -231,7 +231,7 @@ export function ServiceSeo({
         <Section title={`High-End ${content.label} Repair`}>
           <p>
             We also repair luxury and built-in models. See our brand pages or{" "}
-            <a href="/luxury-appliance-repair">all luxury appliance repair services</a>.
+            <a href="/luxury-appliance-repair">all luxury brands we repair</a>.
           </p>
           <ul className="seo-links">
             {luxuryLinksFor(key).map((link) => (
@@ -362,7 +362,7 @@ export function LocationSeo({
         </ul>
       </Section>
       <Pricing />
-      <Section title={`Luxury Appliance Repair in ${name}`}>
+      <Section title={`${BUSINESS.name} for Luxury Brands in ${name}`}>
         <p>
           We repair high-end brands in {name}, including{" "}
           {LUXURY_BRANDS.map((brand, index) => (
@@ -371,7 +371,7 @@ export function LocationSeo({
               <a href={`/brands/${brand.slug}`}>{brand.name}</a>
             </span>
           ))}
-          . See <a href="/luxury-appliance-repair">luxury appliance repair</a> for details.
+          . See <a href="/luxury-appliance-repair">all luxury brands we repair</a> for details.
         </p>
       </Section>
       <AreaLinks title="Nearby Areas We Serve" areas={areas.filter((area) => area.slug !== slug)} />
