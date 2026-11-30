@@ -7,6 +7,7 @@ import Contact from '@/components/Home/Contact'
 import Discount from '@/components/Home/Discount'
 import Faq from '@/components/Home/Faq'
 import Hero from '@/components/Home/Hero'
+import HowItWorks from '@/components/Home/HowItWorks'
 import Services from '@/components/Home/Services'
 import Testimonials from '@/components/Home/Testimonials'
 import Why from '@/components/Home/Why'
@@ -17,6 +18,7 @@ function Home() {
   return (
     <>
     <Hero/>
+    <HowItWorks/>
     <Services/>
     <LuxuryBrandGrid/>
     <Why/>

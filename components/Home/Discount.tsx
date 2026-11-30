@@ -13,7 +13,21 @@ function Discount() {
             </span>
           </div>
           <div className="bottom">
-            <div className="save-grid" style={{ maxWidth: "760px", marginInline: "auto" }}>
+            <div className="save-grid save-grid-3">
+              <div className="save-card save-card-featured">
+                <span className="save-ribbon">Best Deal</span>
+                <div className="icon-div">
+                  <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect height="14" rx="2" width="20" x="2" y="3" />
+                    <path d="M8 21h8M12 17v4M8 10l2 2 4-4" />
+                  </svg>
+                </div>
+                <span className="title">Book Online</span>
+                <span className="description">
+                  Save <strong>40%</strong> on the service fee: pay <strong>$51</strong> instead of $85.
+                </span>
+                <a href="#" className="open-form-trigger">Book Online Now</a>
+              </div>
               <div className="save-card">
                 <div className="icon-div">
                   <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -52,7 +66,7 @@ function Discount() {
             </div>
           </div>
           <div className="savemore-note">
-            <span>Please note: These discounts apply toward repair costs, not the initial service call fee.</span>
+            <span>Please note: The army and senior discounts apply toward repair costs, not the initial service call fee.</span>
           </div>
         </div>
       </section>
