@@ -1,4 +1,15 @@
-export type LuxuryImage = "range" | "rangetop" | "wall-oven" | "refrigerator" | "wine-cooler" | "microwave" | "dishwasher";
+import { MORE_LUXURY_BRANDS } from "./luxury-more";
+
+export type LuxuryImage =
+  | "range"
+  | "rangetop"
+  | "wall-oven"
+  | "refrigerator"
+  | "wine-cooler"
+  | "microwave"
+  | "dishwasher"
+  | "ice-maker"
+  | "washer";
 
 export type LuxuryService = {
   slug: string;
@@ -26,9 +37,11 @@ export const LUXURY_IMAGE_ALT: Record<LuxuryImage, string> = {
   "wine-cooler": "Stainless steel dual-zone wine storage unit",
   microwave: "Stainless steel built-in microwave",
   dishwasher: "Stainless steel built-in dishwasher",
+  "ice-maker": "Stainless steel undercounter ice maker",
+  washer: "Stainless steel front-load washing machine",
 };
 
-export const LUXURY_BRANDS: LuxuryBrand[] = [
+const CORE_LUXURY_BRANDS: LuxuryBrand[] = [
   {
     slug: "wolf",
     name: "Wolf",
@@ -471,6 +484,8 @@ export const LUXURY_BRANDS: LuxuryBrand[] = [
     ],
   },
 ];
+
+export const LUXURY_BRANDS: LuxuryBrand[] = [...CORE_LUXURY_BRANDS, ...MORE_LUXURY_BRANDS];
 
 export function findLuxuryBrand(slug: string) {
   return LUXURY_BRANDS.find((brand) => brand.slug === slug);

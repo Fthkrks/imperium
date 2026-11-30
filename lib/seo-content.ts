@@ -439,8 +439,8 @@ export const BRAND_CONTENT: Record<string, BrandContent> = {
     services: ["washer", "dryer", "range", "refrigerator"],
   },
   miele: {
-    focus: "Miele is a premium brand known for dishwashers, ovens, cooktops and laundry machines.",
-    services: ["dishwasher", "oven", "cooktop", "washer"],
+    focus: "Miele is a premium German brand known for dishwashers, wall and steam ovens, refrigeration and laundry machines.",
+    services: ["dishwasher", "oven", "refrigerator", "washer"],
   },
   samsung: {
     focus: "Samsung appliances include feature-rich refrigerators, front-load washers, dryers, ranges and microwaves.",
@@ -465,6 +465,30 @@ export const BRAND_CONTENT: Record<string, BrandContent> = {
   monogram: {
     focus: "Monogram is a luxury built-in appliance brand, including ranges, wall ovens, cooktops, refrigerators and wine storage.",
     services: ["range", "oven", "refrigerator", "wine-cooler"],
+  },
+  jennair: {
+    focus: "JennAir is a luxury brand known for built-in refrigerators, professional-style ranges, wall ovens and dishwashers.",
+    services: ["refrigerator", "range", "oven", "dishwasher"],
+  },
+  gaggenau: {
+    focus: "Gaggenau is an exclusive luxury brand known for combi-steam ovens, modular cooktops, column refrigeration and dishwashers.",
+    services: ["oven", "cooktop", "refrigerator", "dishwasher"],
+  },
+  dacor: {
+    focus: "Dacor makes professional-style ranges, wall ovens, cooktops and column refrigerators.",
+    services: ["range", "oven", "cooktop", "refrigerator"],
+  },
+  bertazzoni: {
+    focus: "Bertazzoni is an Italian brand known for professional-style ranges, rangetops and wall ovens.",
+    services: ["range", "oven", "cooktop", "stove"],
+  },
+  "u-line": {
+    focus: "U-Line specializes in undercounter ice makers, wine refrigerators and beverage centers.",
+    services: ["ice-machine", "wine-cooler", "refrigerator"],
+  },
+  scotsman: {
+    focus: "Scotsman is known for ice machines, from residential nugget ice makers to commercial ice machines.",
+    services: ["ice-machine"],
   },
 };
 
