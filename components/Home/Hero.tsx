@@ -8,7 +8,7 @@ function Hero() {
     <>
       <section className="hero" id="hero">
         <div className="hero-bg">
-          <img alt="Modern kitchen with stainless steel appliances" className="hero-bg-photo" src="https://images.pexels.com/photos/6835090/pexels-photo-6835090.jpeg?auto=compress&cs=tinysrgb&w=1600" fetchPriority="high" />
+          <img alt="Luxury kitchen with a professional range and dark cabinetry" className="hero-bg-photo" src="https://images.unsplash.com/photo-1696986681606-b156ccd761c5?w=1600&q=80&auto=format&fit=crop" fetchPriority="high" />
           <div className="hero-bg-overlay" />
           <div className="grid-pattern" />
           <div className="diagonal-blue" />
