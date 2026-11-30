@@ -145,7 +145,7 @@ export function SiteFooter() {
                 </li>
               </ul>
             </div>
-            <div {...scopeAttr} className="footer-links">
+            <div {...scopeAttr} className="footer-links footer-brands">
               <h3 {...scopeAttr}>Premium Brands</h3>
               <ul {...scopeAttr}>
                 {premiumBrands.map((item) => (

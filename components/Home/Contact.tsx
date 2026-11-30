@@ -22,6 +22,10 @@ function Contact() {
                 <form>
                   <div className="form-header">
                     <h3>Request an Appointment</h3>
+                    <p className="form-offer">
+                      <span className="form-offer-badge">40% OFF</span>
+                      Book here and your service fee is <strong>$51</strong> instead of <s>$85</s>
+                    </p>
                   </div>
                   <div className="form-row">
                     <div className="form-group">
