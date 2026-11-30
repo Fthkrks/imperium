@@ -55,6 +55,7 @@ function getBrandLabel(slug: string, title?: string) {
   return title
     .replace(" Appliance Repair - Imperium Appliance Repair", "")
     .replace(" - Imperium Appliance Repair", "")
+    .replace(/ Premium$/, "")
     .trim();
 }
 

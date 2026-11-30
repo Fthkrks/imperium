@@ -10,6 +10,7 @@ const navigationItems = [
   { href: "/#residential", label: "Residential" },
   { href: "/#commercial", label: "Commercial" },
   { href: "/#BrandsWeRepair", label: "Brands" },
+  { href: "/luxury-appliance-repair", label: "Luxury" },
   { href: "/#why-us", label: "Why Us" },
   { href: "/#reviews", label: "Reviews" },
   { href: "/#faq", label: "FAQ" },

@@ -2,6 +2,29 @@ import type { ReactNode } from "react";
 import { BUSINESS, SITE_URL } from "@/lib/business";
 import { APPLIANCE_CONTENT, BRAND_CONTENT, type ApplianceContent } from "@/lib/seo-content";
 import { SERVICE_ROUTES } from "@/lib/routes";
+import { LUXURY_BRANDS } from "@/lib/luxury";
+
+const LUXURY_SERVICE_FOR: Record<string, string> = {
+  refrigerator: "refrigerator-repair",
+  freezer: "freezer-repair",
+  "wine-cooler": "wine-cooler-repair",
+  oven: "oven-repair",
+  range: "range-repair",
+  stove: "range-repair",
+  cooktop: "cooktop-repair",
+  dishwasher: "dishwasher-repair",
+  microwave: "microwave-repair",
+};
+
+function luxuryLinksFor(key: string) {
+  const serviceSlug = LUXURY_SERVICE_FOR[key];
+  if (!serviceSlug) return [];
+  return LUXURY_BRANDS.flatMap((brand) =>
+    brand.services
+      .filter((service) => service.slug === serviceSlug)
+      .map((service) => ({ href: `/brands/${brand.slug}/${service.slug}`, label: `${brand.name} ${service.label} Repair` })),
+  );
+}
 
 export type Faq = { question: string; answer: string };
 export type Area = { slug: string; name: string };
@@ -202,6 +225,21 @@ export function ServiceSeo({
           </p>
         ) : null}
       </Section>
+      {!isCommercial && luxuryLinksFor(key).length > 0 ? (
+        <Section title={`High-End ${content.label} Repair`}>
+          <p>
+            We also repair luxury and built-in models. See our brand pages or{" "}
+            <a href="/luxury-appliance-repair">all luxury appliance repair services</a>.
+          </p>
+          <ul className="seo-links">
+            {luxuryLinksFor(key).map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
       <Pricing />
       <AreaLinks title={`Areas We Serve for ${content.label} Repair`} areas={areas} />
       <Section title="Other Appliances We Repair">
@@ -322,6 +360,18 @@ export function LocationSeo({
         </ul>
       </Section>
       <Pricing />
+      <Section title={`Luxury Appliance Repair in ${name}`}>
+        <p>
+          We repair high-end brands in {name}, including{" "}
+          {LUXURY_BRANDS.map((brand, index) => (
+            <span key={brand.slug}>
+              {index > 0 ? (index === LUXURY_BRANDS.length - 1 ? " and " : ", ") : ""}
+              <a href={`/brands/${brand.slug}`}>{brand.name}</a>
+            </span>
+          ))}
+          . See <a href="/luxury-appliance-repair">luxury appliance repair</a> for details.
+        </p>
+      </Section>
       <AreaLinks title="Nearby Areas We Serve" areas={areas.filter((area) => area.slug !== slug)} />
       <FaqList faqs={faqs} />
     </div>
