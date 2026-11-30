@@ -5,9 +5,9 @@ import { LuxuryHero, LuxuryHubSeo } from "@/components/LuxuryBlocks";
 import { BUSINESS } from "@/lib/business";
 import { getServiceAreas } from "@/lib/redis-fetch";
 
-const title = `High-End & Luxury Appliance Repair in Houston, TX | ${BUSINESS.name}`;
+const title = `${BUSINESS.name} | Luxury Brand Appliance Service in Houston, TX`;
 const description =
-  "Repair for Wolf, Sub-Zero, Thermador, Viking and Monogram appliances across the greater Houston area: ranges, wall ovens, cooktops, built-in refrigerators and wine storage.";
+  `${BUSINESS.name} services Wolf, Sub-Zero, Thermador, Viking, Monogram, Miele, JennAir, Gaggenau and other luxury brands across the greater Houston area.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -21,9 +21,9 @@ export default async function LuxuryAppliancePage() {
   return (
     <SiteShell forceSolidHeader>
       <LuxuryHero
-        title="High-End & Luxury Appliance"
-        highlight="Repair in Houston"
-        description="We repair Wolf, Sub-Zero, Thermador, Viking and Monogram ranges, wall ovens, cooktops, built-in refrigerators and wine storage across the greater Houston area."
+        title={BUSINESS.name}
+        highlight="for Luxury Brands in Houston"
+        description="We repair Wolf, Sub-Zero, Thermador, Viking, Monogram, Miele, JennAir, Gaggenau, Dacor, Bosch, Bertazzoni, U-Line and Scotsman appliances across the greater Houston area."
         image="range"
       />
       <LuxuryHubSeo areas={areas} />
