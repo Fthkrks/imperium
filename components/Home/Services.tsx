@@ -2,40 +2,7 @@
 
 import React from "react";
 import { useSiteData } from "@/components/SiteDataContext";
-import { toServiceHref } from "@/lib/routes";
-
-function isInlineSvg(icon: unknown): icon is string {
-  if (typeof icon !== "string") return false;
-  const value = icon.trim();
-  return value.startsWith("<svg") || value.startsWith("<?xml");
-}
-
-function sanitizeInlineSvg(svg: string): string {
-  return svg
-    .replace(/<\?xml[\s\S]*?\?>/gi, "")
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
-    .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
-    .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, "");
-}
-
-function normalizeIconSrc(icon: unknown): string {
-  if (typeof icon !== "string") return "";
-  return icon.trim();
-}
-
-function ServiceIcon({ icon, title }: { icon: unknown; title: string }) {
-  if (isInlineSvg(icon)) {
-    return (
-      <div
-        className="service-icon service-icon-svg"
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: sanitizeInlineSvg(icon) }}
-      />
-    );
-  }
-
-  return <img alt={title} className="service-icon" src={normalizeIconSrc(icon)} />;
-}
+import { ServiceCardGrid } from "@/components/ServiceCard";
 
 function Services() {
   const { servicesResidential = [], servicesCommercial = [] } = useSiteData();
@@ -58,25 +25,10 @@ function Services() {
           </div>
           <div className="bottom">
             {groups.map((group) => (
-              <div className="appliance-services" key={group.id} style={{ marginBottom: "2.5rem" }}>
+              <div className="appliance-services svc-panel" key={group.id}>
                 <div id={group.id} className="services-anchor" />
                 <h3 className="services-category-title">{group.title}</h3>
-                <div className="services-grid">
-                  {group.services.map((service: any, index: number) => (
-                    <a
-                      key={`${service?.title || "service"}-${index}`}
-                      className="service-card"
-                      href={toServiceHref(service?.href)}
-                    >
-                      <div className="svg-div">
-                        <ServiceIcon icon={service?.icon} title={service?.title || "Service"} />
-                      </div>
-                      <div className="name-div">
-                        <span>{service?.title}</span>
-                      </div>
-                    </a>
-                  ))}
-                </div>
+                <ServiceCardGrid commercial={group.id === "commercial"} services={group.services} />
               </div>
             ))}
           </div>
