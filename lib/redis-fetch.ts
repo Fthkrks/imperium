@@ -4,6 +4,45 @@ import { readSiteDataFromSupabase } from '@/lib/site-data-store';
 import { normalizeContact } from '@/lib/business';
 import { fixWarrantyCopy } from '@/lib/site-copy';
 import { BLOG_ARTICLES } from '@/lib/seo-content';
+import areasJson from '@/data/areas.json';
+import blogJson from '@/data/blog.json';
+import brandsJson from '@/data/brands.json';
+import contactJson from '@/data/contact.json';
+import faqJson from '@/data/faq.json';
+import locationsJson from '@/data/locations.json';
+import metadataJson from '@/data/metadata.json';
+import serviceDetailsJson from '@/data/service-details.json';
+import servicesCommercialJson from '@/data/services-commercial.json';
+import servicesResidentialJson from '@/data/services-residential.json';
+import testimonialsJson from '@/data/testimonials.json';
+import whyJson from '@/data/why.json';
+
+// Bundled copy of the site content, used when Supabase cannot be reached so
+// pages keep rendering instead of turning into 404s.
+const FALLBACK_DATA: Record<string, unknown> = {
+  'areas.json': areasJson,
+  'blog.json': blogJson,
+  'brands.json': brandsJson,
+  'contact.json': contactJson,
+  'faq.json': faqJson,
+  'locations.json': locationsJson,
+  'metadata.json': metadataJson,
+  'service-details.json': serviceDetailsJson,
+  'services-commercial.json': servicesCommercialJson,
+  'services-residential.json': servicesResidentialJson,
+  'testimonials.json': testimonialsJson,
+  'why.json': whyJson,
+};
+
+function isEmpty(value: unknown) {
+  if (value == null) return true;
+  if (Array.isArray(value)) return value.length === 0;
+  if (typeof value === 'object') return Object.keys(value as object).length === 0;
+  return false;
+}
+
+// Empty lists that are legitimately empty in the live data.
+const MAY_BE_EMPTY = new Set(['testimonials.json']);
 
 export type Area = { slug: string; name: string };
 
@@ -18,28 +57,49 @@ function withFullArticles(posts: unknown) {
   });
 }
 
-export async function getSiteData(file: string) {
-  if (!isSupabaseConfigured()) {
-    throw new Error('Supabase is not configured. Site data source is Supabase-only.');
+function prepare(file: string, data: unknown) {
+  if (file === 'contact.json') {
+    return normalizeContact(data as Record<string, unknown> | null);
   }
+  if (file === 'blog.json') {
+    const posts = Array.isArray(data)
+      ? data
+          .map((post) => ({
+            ...post,
+            status: post.status ?? 'publish',
+            json_ld: Array.isArray(post.json_ld) ? post.json_ld : [],
+          }))
+          .filter((post) => post.status === 'publish')
+      : [];
+    return fixWarrantyCopy(withFullArticles(posts));
+  }
+  return fixWarrantyCopy(data);
+}
 
+function fallback(file: string) {
+  return prepare(file, structuredClone(FALLBACK_DATA[file] ?? null));
+}
+
+export async function getSiteData(file: string) {
   if (!isAllowedFile(file)) {
     throw new Error(`Unsupported site data key: ${file}`);
   }
 
+  if (!isSupabaseConfigured()) {
+    console.error(`Supabase is not configured; using bundled data for ${file}.`);
+    return fallback(file);
+  }
+
   try {
     const supabaseData = await readSiteDataFromSupabase(file);
-    if (file === 'contact.json') {
-      return normalizeContact(supabaseData as Record<string, unknown> | null);
+    if (isEmpty(supabaseData) && !MAY_BE_EMPTY.has(file)) {
+      console.error(`Supabase returned no data for ${file}; using bundled data.`);
+      return fallback(file);
     }
-    if (file === 'blog.json') {
-      const posts = Array.isArray(supabaseData) ? supabaseData.filter((post) => post.status === 'publish') : [];
-      return fixWarrantyCopy(withFullArticles(posts));
-    }
-    return fixWarrantyCopy(supabaseData);
+    return prepare(file, supabaseData);
   } catch (error) {
-    console.error(`Supabase read Error for ${file}:`, error);
-    return file === 'contact.json' ? normalizeContact(null) : null;
+    console.error(`Supabase read Error for ${file}; using bundled data:`, error);
+    return fallback(file);
   }
 }
 
