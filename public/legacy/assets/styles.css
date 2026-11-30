@@ -4398,3 +4398,36 @@ textarea {
     font-size: 1.25rem;
   }
 }
+
+/* Larger logo */
+.header-container img {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+@media (min-width: 768px) {
+  .header-container img {
+    width: 116px;
+    height: 116px;
+    border-radius: 16px;
+    padding: 4px;
+  }
+
+  .main-solid-header {
+    padding-top: 174px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .main-solid-header {
+    padding-top: 158px;
+  }
+}
+
+@media (max-width: 519px) {
+  .main-solid-header {
+    padding-top: 116px !important;
+  }
+}
