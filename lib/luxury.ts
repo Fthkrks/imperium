@@ -13,7 +13,6 @@ export type LuxuryService = {
 export type LuxuryBrand = {
   slug: string;
   name: string;
-  owner: string;
   summary: string;
   image: LuxuryImage;
   services: LuxuryService[];
@@ -33,7 +32,6 @@ export const LUXURY_BRANDS: LuxuryBrand[] = [
   {
     slug: "wolf",
     name: "Wolf",
-    owner: "Sub-Zero Group",
     image: "range",
     summary:
       "Wolf builds professional-style cooking equipment: dual-fuel and gas ranges, built-in wall ovens, rangetops, cooktops and microwave drawers. These are heavy, precise appliances, and most repairs start with careful testing of ignition, temperature and controls.",
@@ -131,7 +129,6 @@ export const LUXURY_BRANDS: LuxuryBrand[] = [
   {
     slug: "sub-zero",
     name: "Sub-Zero",
-    owner: "Sub-Zero Group",
     image: "refrigerator",
     summary:
       "Sub-Zero is known for built-in refrigeration: full-size and column refrigerators, freezers, undercounter units and wine storage. Many models use separate cooling systems for the fresh food and freezer sections, and built-in units often have the compressor and condenser at the top, behind a grille.",
@@ -207,7 +204,6 @@ export const LUXURY_BRANDS: LuxuryBrand[] = [
   {
     slug: "thermador",
     name: "Thermador",
-    owner: "BSH Home Appliances",
     image: "dishwasher",
     summary:
       "Thermador makes luxury cooking, dishwashing and refrigeration appliances, including professional ranges, built-in ovens, cooktops, dishwashers and column refrigerators. We repair Thermador appliances in homes across the greater Houston area.",
@@ -327,7 +323,6 @@ export const LUXURY_BRANDS: LuxuryBrand[] = [
   {
     slug: "viking",
     name: "Viking",
-    owner: "Middleby Corporation",
     image: "rangetop",
     summary:
       "Viking is known for professional-style ranges, along with wall ovens, cooktops, ventilation and built-in refrigeration. We repair Viking cooking and refrigeration appliances across the greater Houston area.",
@@ -403,10 +398,9 @@ export const LUXURY_BRANDS: LuxuryBrand[] = [
   {
     slug: "monogram",
     name: "Monogram",
-    owner: "GE Appliances",
     image: "wall-oven",
     summary:
-      "Monogram is the luxury built-in line from GE Appliances, including professional ranges, wall ovens, cooktops, built-in refrigerators and wine reserves. We repair Monogram appliances in homes across the greater Houston area.",
+      "Monogram is a luxury built-in appliance brand, including professional ranges, wall ovens, cooktops, built-in refrigerators and wine reserves. We repair Monogram appliances in homes across the greater Houston area.",
     services: [
       {
         slug: "range-repair",

@@ -21,8 +21,8 @@ export function luxuryImageSrc(image: LuxuryImage) {
   return `/images/luxury/${image}.webp`;
 }
 
-function independentNote(brandName: string, owner: string) {
-  return `Imperium Appliance Repair is an independent repair company. We are not affiliated with, authorized by or endorsed by ${brandName} or ${owner}. ${brandName} is a trademark of its owner and is used here only to describe the appliances we repair. If your appliance is still under a manufacturer warranty, check your coverage before scheduling.`;
+function independentNote(brandName: string) {
+  return `Imperium Appliance Repair is an independent repair company. We are not affiliated with, authorized by or endorsed by ${brandName}. The brand name is used here only to describe the appliances we repair. If your appliance is still under a manufacturer warranty, check your coverage before scheduling.`;
 }
 
 export function LuxuryHero({
@@ -167,7 +167,7 @@ export function LuxuryServiceSeo({
       question: `How much does ${brand.name} ${lower} repair cost?`,
       answer: `The total depends on the failed part and the labor involved. ${COST_TEXT}`,
     },
-    { question: `Are you an authorized ${brand.name} service provider?`, answer: independentNote(brand.name, brand.owner) },
+    { question: `Are you an authorized ${brand.name} service provider?`, answer: independentNote(brand.name) },
     { question: "What warranty comes with the repair?", answer: WARRANTY_TEXT },
   ];
 
